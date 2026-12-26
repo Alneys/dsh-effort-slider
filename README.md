@@ -2,19 +2,25 @@
 
 中文 | [English](README.en.md)
 
-[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](https://github.com/the-shop/mitnc/blob/v1.1/LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/v1.1/versions/MITNC-1.0/LICENSE)
 [![](https://img.shields.io/badge/powered_by-dsh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)](https://github.com/deepseek-ai/deepseek-harness)
 
-插件 ID：`dsh-effort-slider`
+## 功能概览
 
-模型选择器右侧的独立推理等级滑块选择器（Client 插件）：在对话输入框工具行中，
-不替换原生模型选择器，而在其右侧单独添加一个触发器与滑块面板；
+独立的推理等级滑块选择器：在对话输入框工具行中，模型选择器右侧
+添加一个触发器与滑块面板，不替换原生模型选择器；
 拖动调整后提交当前模型的 `reasoningEffort`，界面参考 dsh-effort-switcher 的滑块。
 
-A standalone reasoning-effort slider picker to the right of the model selector
-(Client plugin): adds its own trigger and slider panel beside the built-in
-model selector without replacing it; dragging submits the current model's
-`reasoningEffort`. The slider UI mirrors dsh-effort-switcher.
+A standalone reasoning-effort slider picker: adds its own trigger and slider
+panel to the right of the built-in model selector in the composer tool row,
+without replacing it; dragging submits the current model's `reasoningEffort`.
+The slider UI mirrors dsh-effort-switcher.
+
+## 安装
+
+```sh
+dsh plugin add github:Alneys/dsh-effort-slider
+```
 
 ## 预览
 
@@ -58,3 +64,7 @@ model selector without replacing it; dragging submits the current model's
 - 档位名来自模型目录（如 `Xhigh`），保持原样不翻译；界面文案走 locale。
 - 纯客户端装饰：不修改原生模型选择器、host 插件、agent 预设或 profile 配置；
   启用期间对原生界面的唯一改动是隐藏触发器上的推理等级文字（见上）。
+
+## 许可
+
+[MIT + NO CLAUDE License（MITNC-1.0）](https://github.com/the-shop/mitnc/blob/v1.1/versions/MITNC-1.0/LICENSE)

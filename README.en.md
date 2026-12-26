@@ -2,15 +2,21 @@
 
 [中文](README.md) | English
 
-[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](https://github.com/the-shop/mitnc/blob/v1.1/LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/v1.1/versions/MITNC-1.0/LICENSE)
 [![](https://img.shields.io/badge/powered_by-dsh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)](https://github.com/deepseek-ai/deepseek-harness)
 
-Plugin ID: `dsh-effort-slider`
+## Features
 
-A standalone reasoning-effort slider picker to the right of the model selector
-(Client plugin): adds its own trigger and slider panel beside the built-in
-model selector without replacing it; dragging submits the current model's
-`reasoningEffort`. The slider UI mirrors dsh-effort-switcher.
+A standalone reasoning-effort slider picker: adds its own trigger and slider
+panel to the right of the built-in model selector in the composer tool row,
+without replacing it; dragging submits the current model's `reasoningEffort`.
+The slider UI mirrors dsh-effort-switcher.
+
+## Installation
+
+```sh
+dsh plugin add github:Alneys/dsh-effort-slider
+```
 
 ## Preview
 
@@ -65,3 +71,7 @@ selector.
 - Pure client-side decoration: the native model selector, host plugins, agent
   presets, and profile configuration are untouched; the only change to the
   native surface while enabled is hiding the trigger's effort caption (above).
+
+## License
+
+[MIT + NO CLAUDE License (MITNC-1.0)](https://github.com/the-shop/mitnc/blob/v1.1/versions/MITNC-1.0/LICENSE)
