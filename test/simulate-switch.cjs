@@ -115,7 +115,9 @@ function createMiniReact() {
     for (const index of subQueue) {
       const slot = hooks[index];
       if (slot.unsub !== null) slot.unsub();
-      slot.unsub = slot.subscribe(() => { dirty = true; });
+      slot.unsub = slot.subscribe(() => {
+        dirty = true;
+      });
     }
   }
 
@@ -154,7 +156,9 @@ function createMiniReact() {
       flush();
     },
     flush,
-    getTree() { return tree; },
+    getTree() {
+      return tree;
+    },
   };
 }
 
@@ -196,8 +200,13 @@ function createFakeDirectory(initial) {
   const listeners = new Set();
   let remoteResolve = null;
   const store = {
-    subscribe(fn) { listeners.add(fn); return () => listeners.delete(fn); },
-    getSnapshot() { return snapshot; },
+    subscribe(fn) {
+      listeners.add(fn);
+      return () => listeners.delete(fn);
+    },
+    getSnapshot() {
+      return snapshot;
+    },
     set(next) {
       snapshot = next;
       for (const fn of [...listeners]) fn();
@@ -209,7 +218,9 @@ function createFakeDirectory(initial) {
     select(selection) {
       // directory.ts select(): the synchronous selecting/pending part.
       store.set({ ...snapshot, status: 'selecting', pending: selection, error: null });
-      return new Promise((resolve) => { remoteResolve = resolve; });
+      return new Promise((resolve) => {
+        remoteResolve = resolve;
+      });
     },
     project(current) {
       // syncInputs() after the model/selection projection lands.
@@ -254,7 +265,9 @@ const moduleWindow = {
   __ModuleLoader__: {
     mode: 'queue',
     pendingQueue: [],
-    load(reg) { moduleWindow.__ModuleLoader__.pendingQueue.push(reg); },
+    load(reg) {
+      moduleWindow.__ModuleLoader__.pendingQueue.push(reg);
+    },
   },
 };
 global.window = moduleWindow;
@@ -271,24 +284,36 @@ function loadRegistration(reactApi) {
   return reg;
 }
 
-const GROUPS = [{
-  id: 'deepseek-official',
-  name: 'DeepSeek',
-  models: [{
-    id: 'deepseek-chat',
-    name: 'DeepSeek Chat',
-    reasoning: {
-      defaultEffort: 'medium',
-      efforts: [
-        { id: 'low', name: 'Low', description: 'Fast answers' },
-        { id: 'medium', name: 'Medium' },
-        { id: 'high', name: 'High', description: 'Deep reasoning' },
-      ],
-    },
-  }],
-}];
-const CURRENT_LOW = { provider: 'deepseek-official', model: 'deepseek-chat', reasoningEffort: 'low' };
-const TARGET_HIGH = { provider: 'deepseek-official', model: 'deepseek-chat', reasoningEffort: 'high' };
+const GROUPS = [
+  {
+    id: 'deepseek-official',
+    name: 'DeepSeek',
+    models: [
+      {
+        id: 'deepseek-chat',
+        name: 'DeepSeek Chat',
+        reasoning: {
+          defaultEffort: 'medium',
+          efforts: [
+            { id: 'low', name: 'Low', description: 'Fast answers' },
+            { id: 'medium', name: 'Medium' },
+            { id: 'high', name: 'High', description: 'Deep reasoning' },
+          ],
+        },
+      },
+    ],
+  },
+];
+const CURRENT_LOW = {
+  provider: 'deepseek-official',
+  model: 'deepseek-chat',
+  reasoningEffort: 'low',
+};
+const TARGET_HIGH = {
+  provider: 'deepseek-official',
+  model: 'deepseek-chat',
+  reasoningEffort: 'high',
+};
 
 function setupSeat() {
   const rt = createMiniReact();
@@ -306,11 +331,21 @@ function setupSeat() {
     error: null,
   });
   const ctx = {
-    effect: (fn) => { fn(); return () => {}; },
+    effect: (fn) => {
+      fn();
+      return () => {};
+    },
     locale: { register: () => () => {} },
     slots: {
-      inject: (key, factory) => { factory(); return () => {}; },
-      register: (options, component) => { slotOptions = options; seatComponent = component; return options; },
+      inject: (key, factory) => {
+        factory();
+        return () => {};
+      },
+      register: (options, component) => {
+        slotOptions = options;
+        seatComponent = component;
+        return options;
+      },
     },
     modelDirectories: { directoryFor: () => directory },
     sessions: { subagentAddress: () => undefined },
@@ -349,7 +384,10 @@ function recordFrame(rt, label) {
 async function runSuccessScenario() {
   const { rt, directory } = setupSeat();
   const frames = [];
-  const step = async (label) => { rt.flush(); frames.push(recordFrame(rt, label)); };
+  const step = async (label) => {
+    rt.flush();
+    frames.push(recordFrame(rt, label));
+  };
 
   await step('mount');
 
@@ -384,7 +422,10 @@ async function runSuccessScenario() {
 async function runRefusalScenario() {
   const { rt, directory } = setupSeat();
   const frames = [];
-  const step = async (label) => { rt.flush(); frames.push(recordFrame(rt, label)); };
+  const step = async (label) => {
+    rt.flush();
+    frames.push(recordFrame(rt, label));
+  };
 
   await step('mount');
   findNode(rt.getTree(), isTrigger).props.onClick();
@@ -392,7 +433,10 @@ async function runRefusalScenario() {
   findNode(rt.getTree(), isRange).props.onInput({ currentTarget: { value: '2' } });
   findNode(rt.getTree(), isRange).props.onMouseUp({ currentTarget: { value: '2' } });
   await step('submitted');
-  directory.settleRemote({ ok: false, error: { code: 'session/writer-held', message: 'the session writer is held' } });
+  directory.settleRemote({
+    ok: false,
+    error: { code: 'session/writer-held', message: 'the session writer is held' },
+  });
   await tick();
   await step('refused');
 
@@ -412,54 +456,100 @@ async function main() {
   const byLabel = Object.fromEntries(success.map((frame) => [frame.label, frame]));
 
   // The seat renders through the whole switch and never flickers away.
-  for (const frame of success) check(frame.seat, `[${frame.label}] seat unmounted (whole plugin would blink)`);
+  for (const frame of success)
+    check(frame.seat, `[${frame.label}] seat unmounted (whole plugin would blink)`);
 
   // The trigger must never enter the disabled/dimmed state during the Host's
   // selecting → ready → loading → ready cycle (the flicker being fixed).
   for (const frame of success) {
-    check(frame.triggerDisabled === false, `[${frame.label}] trigger disabled (dimmed) — visual busy pulse`);
+    check(
+      frame.triggerDisabled === false,
+      `[${frame.label}] trigger disabled (dimmed) — visual busy pulse`,
+    );
   }
 
   // The level name changes exactly once: Low until the projection lands, High after.
   check(byLabel['panel-open'].triggerText === 'Low', 'trigger should show Low before switching');
-  check(byLabel.submitted.triggerText === 'Low', 'trigger should still show Low until the projection lands');
-  check(byLabel.projected.triggerText === 'High', 'trigger should show High once the projection lands');
-  check(byLabel['remote-ready'].triggerText === 'High', 'trigger should stay High after the remote resolves');
-  check(byLabel['catalog-loading'].triggerText === 'High', 'trigger should stay High during the catalog refresh');
-  check(byLabel['catalog-ready'].triggerText === 'High', 'trigger should stay High after the catalog reload');
-  for (const frame of success) check(frame.triggerText !== '—', `[${frame.label}] trigger collapsed to the placeholder`);
+  check(
+    byLabel.submitted.triggerText === 'Low',
+    'trigger should still show Low until the projection lands',
+  );
+  check(
+    byLabel.projected.triggerText === 'High',
+    'trigger should show High once the projection lands',
+  );
+  check(
+    byLabel['remote-ready'].triggerText === 'High',
+    'trigger should stay High after the remote resolves',
+  );
+  check(
+    byLabel['catalog-loading'].triggerText === 'High',
+    'trigger should stay High during the catalog refresh',
+  );
+  check(
+    byLabel['catalog-ready'].triggerText === 'High',
+    'trigger should stay High after the catalog reload',
+  );
+  for (const frame of success)
+    check(frame.triggerText !== '—', `[${frame.label}] trigger collapsed to the placeholder`);
 
   // The panel shows the dragged target from the drag onward.
   check(byLabel.dragged.panelName === 'High', 'panel should show the dragged level');
-  for (const label of ['submitted', 'projected', 'remote-ready', 'catalog-loading', 'catalog-ready']) {
+  for (const label of [
+    'submitted',
+    'projected',
+    'remote-ready',
+    'catalog-loading',
+    'catalog-ready',
+  ]) {
     check(byLabel[label].panelName === 'High', `[${label}] panel level name flickered`);
   }
 
   // The slider itself stays functionally disabled while the store is busy
   // (selecting / catalog loading) and enabled at ready — guard preserved.
   check(byLabel.submitted.sliderDisabled === true, 'slider should be disabled while selecting');
-  check(byLabel.projected.sliderDisabled === true, 'slider should be disabled while still selecting');
+  check(
+    byLabel.projected.sliderDisabled === true,
+    'slider should be disabled while still selecting',
+  );
   check(byLabel['remote-ready'].sliderDisabled === false, 'slider should be enabled once ready');
-  check(byLabel['catalog-loading'].sliderDisabled === true, 'slider should be disabled during the catalog refresh');
-  check(byLabel['catalog-ready'].sliderDisabled === false, 'slider should be enabled after the catalog reload');
+  check(
+    byLabel['catalog-loading'].sliderDisabled === true,
+    'slider should be disabled during the catalog refresh',
+  );
+  check(
+    byLabel['catalog-ready'].sliderDisabled === false,
+    'slider should be enabled after the catalog reload',
+  );
 
   // Refusal path: the thumb snaps back to the real value and the reason shows.
   const refusal = await runRefusalScenario();
   const refusalByLabel = Object.fromEntries(refusal.map((frame) => [frame.label, frame]));
   for (const frame of refusal) check(frame.seat, `[refused/${frame.label}] seat unmounted`);
-  for (const frame of refusal) check(frame.triggerDisabled === false, `[refused/${frame.label}] trigger disabled`);
-  check(refusalByLabel.refused.triggerText === 'Low', 'refused write should snap the trigger back to the real level');
-  check(typeof refusalByLabel.refused.errorText === 'string' && refusalByLabel.refused.errorText.includes('当前会话已被占用'),
-    'refused write should show the busy error notice');
+  for (const frame of refusal)
+    check(frame.triggerDisabled === false, `[refused/${frame.label}] trigger disabled`);
+  check(
+    refusalByLabel.refused.triggerText === 'Low',
+    'refused write should snap the trigger back to the real level',
+  );
+  check(
+    typeof refusalByLabel.refused.errorText === 'string' &&
+      refusalByLabel.refused.errorText.includes('当前会话已被占用'),
+    'refused write should show the busy error notice',
+  );
 
   // Report.
   console.log('SUCCESS-PATH FRAMES:');
   for (const frame of success) {
-    console.log(`  ${frame.label.padEnd(16)} seat=${frame.seat} trigger="${frame.triggerText}" disabled=${frame.triggerDisabled} sliderDisabled=${frame.sliderDisabled} panel="${frame.panelName}"`);
+    console.log(
+      `  ${frame.label.padEnd(16)} seat=${frame.seat} trigger="${frame.triggerText}" disabled=${frame.triggerDisabled} sliderDisabled=${frame.sliderDisabled} panel="${frame.panelName}"`,
+    );
   }
   console.log('REFUSAL-PATH FRAMES:');
   for (const frame of refusal) {
-    console.log(`  ${frame.label.padEnd(16)} seat=${frame.seat} trigger="${frame.triggerText}" disabled=${frame.triggerDisabled} error="${frame.errorText ?? ''}"`);
+    console.log(
+      `  ${frame.label.padEnd(16)} seat=${frame.seat} trigger="${frame.triggerText}" disabled=${frame.triggerDisabled} error="${frame.errorText ?? ''}"`,
+    );
   }
   if (failures.length > 0) {
     console.log('\nFAILURES:');

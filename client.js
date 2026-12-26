@@ -26,7 +26,13 @@ window.__ModuleLoader__.load({
   factory(require) {
     const React = require('react');
     const {
-      createElement: h, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore,
+      createElement: h,
+      useCallback,
+      useEffect,
+      useMemo,
+      useRef,
+      useState,
+      useSyncExternalStore,
     } = React;
 
     /** Locale namespace owned by this decoration. */
@@ -293,23 +299,38 @@ window.__ModuleLoader__.load({
     /** Keys a native range input would consume to move the value; the slider
      *  is pointer-only, so keydown for these is preventDefault'd. */
     const RANGE_MOVE_KEYS = new Set([
-     'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown',
-     'Home', 'End', 'PageUp', 'PageDown',
-   ]);
+      'ArrowLeft',
+      'ArrowRight',
+      'ArrowUp',
+      'ArrowDown',
+      'Home',
+      'End',
+      'PageUp',
+      'PageDown',
+    ]);
 
     /** Blocks the native keyboard movement of the range input (pointer-only). */
     const suppressRangeKeys = (event) => {
       if (RANGE_MOVE_KEYS.has(event.key)) event.preventDefault();
     };
 
-   // Same glyphs as DSH's IconChevronDownOutline14.
-    const ICON_CHEVRON_DOWN = 'M11.8486 5.5L11.4238 5.92383L8.69727 8.65137C8.44157 8.90706 8.21562 9.13382 8.01172 9.29785C7.79912 9.46883 7.55595 9.61756 7.25 9.66602C7.08435 9.69222 6.91565 9.69222 6.75 9.66602C6.44405 9.61756 6.20088 9.46883 5.98828 9.29785C5.78438 9.13382 5.55843 8.90706 5.30273 8.65137L2.57617 5.92383L2.15137 5.5L3 4.65137L3.42383 5.07617L6.15137 7.80273C6.42595 8.07732 6.59876 8.24849 6.74023 8.3623C6.87291 8.46904 6.92272 8.47813 6.9375 8.48047C6.97895 8.48703 7.02105 8.48703 7.0625 8.48047C7.07728 8.47813 7.12709 8.46904 7.25977 8.3623C7.40124 8.24849 7.57405 8.07732 7.84863 7.80273L10.5762 5.07617L11 4.65137L11.8486 5.5Z';
+    // Same glyphs as DSH's IconChevronDownOutline14.
+    const ICON_CHEVRON_DOWN =
+      'M11.8486 5.5L11.4238 5.92383L8.69727 8.65137C8.44157 8.90706 8.21562 9.13382 8.01172 9.29785C7.79912 9.46883 7.55595 9.61756 7.25 9.66602C7.08435 9.69222 6.91565 9.69222 6.75 9.66602C6.44405 9.61756 6.20088 9.46883 5.98828 9.29785C5.78438 9.13382 5.55843 8.90706 5.30273 8.65137L2.57617 5.92383L2.15137 5.5L3 4.65137L3.42383 5.07617L6.15137 7.80273C6.42595 8.07732 6.59876 8.24849 6.74023 8.3623C6.87291 8.46904 6.92272 8.47813 6.9375 8.48047C6.97895 8.48703 7.02105 8.48703 7.0625 8.48047C7.07728 8.47813 7.12709 8.46904 7.25977 8.3623C7.40124 8.24849 7.57405 8.07732 7.84863 7.80273L10.5762 5.07617L11 4.65137L11.8486 5.5Z';
 
     function Chevron({ open }) {
-      return h('svg', {
-        className: open ? 'dsh-esl-chevron dsh-esl-chevronOpen' : 'dsh-esl-chevron',
-        width: 14, height: 14, viewBox: '0 0 14 14', fill: 'none', 'aria-hidden': true,
-      }, h('path', { d: ICON_CHEVRON_DOWN, fill: 'currentColor' }));
+      return h(
+        'svg',
+        {
+          className: open ? 'dsh-esl-chevron dsh-esl-chevronOpen' : 'dsh-esl-chevron',
+          width: 14,
+          height: 14,
+          viewBox: '0 0 14 14',
+          fill: 'none',
+          'aria-hidden': true,
+        },
+        h('path', { d: ICON_CHEVRON_DOWN, fill: 'currentColor' }),
+      );
     }
 
     /**
@@ -331,8 +352,10 @@ window.__ModuleLoader__.load({
     }
 
     function explainError(message, t) {
-      if (typeof message === 'string' && message.includes('session/writer-held')) return t('err.busy');
-      if (typeof message === 'string' && message.includes('does not support reasoning effort')) return t('err.unsupported');
+      if (typeof message === 'string' && message.includes('session/writer-held'))
+        return t('err.busy');
+      if (typeof message === 'string' && message.includes('does not support reasoning effort'))
+        return t('err.unsupported');
       if (typeof message === 'string' && message.length > 0) return message;
       return t('err.default');
     }
@@ -354,8 +377,12 @@ window.__ModuleLoader__.load({
     ].join('');
 
     function installNativeEffortHider() {
-      if (typeof document === 'undefined' || typeof document.createElement !== 'function'
-        || !document.head) return;
+      if (
+        typeof document === 'undefined' ||
+        typeof document.createElement !== 'function' ||
+        !document.head
+      )
+        return;
       if (window[NATIVE_EFFORT_HIDER_FLAG]) return;
       window[NATIVE_EFFORT_HIDER_FLAG] = true;
 
@@ -403,7 +430,9 @@ window.__ModuleLoader__.load({
 
       useEffect(() => {
         aliveRef.current = true;
-        return () => { aliveRef.current = false; };
+        return () => {
+          aliveRef.current = false;
+        };
       }, []);
 
       // Kick the load once per directory; the store notifies subscribers
@@ -432,18 +461,22 @@ window.__ModuleLoader__.load({
         return undefined;
       }, [current?.provider, current?.model, groups]);
 
-      const busy = state.status === 'selecting' || state.status === 'loading' || (state.pending ?? null) !== null;
-      const currentEffort = current?.reasoningEffort
-        ?? currentChoice?.model?.reasoning?.defaultEffort
-        ?? undefined;
-      const levels = currentChoice === undefined ? [] : levelsOf(currentChoice.model, t('default.level'));
+      const busy =
+        state.status === 'selecting' ||
+        state.status === 'loading' ||
+        (state.pending ?? null) !== null;
+      const currentEffort =
+        current?.reasoningEffort ?? currentChoice?.model?.reasoning?.defaultEffort ?? undefined;
+      const levels =
+        currentChoice === undefined ? [] : levelsOf(currentChoice.model, t('default.level'));
       // -1 when the store reports an effort that is not one of the levels.
       const currentIndex = effortIndex(levels, currentEffort);
-      const effortLabel = currentChoice === undefined || levels.length === 0
-        ? undefined
-        : currentIndex >= 0
-          ? levels[currentIndex].name
-          : currentEffort;
+      const effortLabel =
+        currentChoice === undefined || levels.length === 0
+          ? undefined
+          : currentIndex >= 0
+            ? levels[currentIndex].name
+            : currentEffort;
       const currentModelKey = current === null ? null : `${current.provider}/${current.model}`;
       const modelKeyRef = useRef(null);
       modelKeyRef.current = currentModelKey;
@@ -460,8 +493,8 @@ window.__ModuleLoader__.load({
       }, [current?.provider, current?.model]);
 
       const unpin = (index) => {
-        setDraft((value) => value === index ? -1 : value);
-        setPendingIndex((value) => value === index ? -1 : value);
+        setDraft((value) => (value === index ? -1 : value));
+        setPendingIndex((value) => (value === index ? -1 : value));
       };
 
       // Submit a slider position as the current model's reasoning effort.
@@ -488,7 +521,7 @@ window.__ModuleLoader__.load({
           // The provider-default level carries no effort id: choosing it
           // submits the selection without reasoningEffort, as the host's
           // own seat does.
-          ...level.id === undefined ? {} : { reasoningEffort: level.id },
+          ...(level.id === undefined ? {} : { reasoningEffort: level.id }),
         }).then((accepted) => {
           if (!aliveRef.current || modelKeyRef.current !== submittedKey) return;
           if (inflightRef.current === nextIndex) inflightRef.current = -1;
@@ -559,10 +592,10 @@ window.__ModuleLoader__.load({
           setQueued({ index: nextIndex, key: currentModelKey });
           return;
         }
-       submitEffort(nextIndex);
-     };
+        submitEffort(nextIndex);
+      };
 
-     // Focus moving to another part of the page closes the panel; a click on
+      // Focus moving to another part of the page closes the panel; a click on
       // a non-focusable spot inside it (relatedTarget null) does not.
       const onRootBlur = (event) => {
         const next = event.relatedTarget;
@@ -571,16 +604,18 @@ window.__ModuleLoader__.load({
         closePanel(false);
       };
 
-      const displayedIndex = draft >= 0
-        ? draft
-        : pendingIndex >= 0
-          ? pendingIndex
-          : currentIndex >= 0
-            ? currentIndex
-            : Math.floor((levels.length - 1) / 2);
-      const displayedName = draft >= 0 || pendingIndex >= 0 || currentIndex >= 0
-        ? levels[displayedIndex]?.name
-        : effortLabel;
+      const displayedIndex =
+        draft >= 0
+          ? draft
+          : pendingIndex >= 0
+            ? pendingIndex
+            : currentIndex >= 0
+              ? currentIndex
+              : Math.floor((levels.length - 1) / 2);
+      const displayedName =
+        draft >= 0 || pendingIndex >= 0 || currentIndex >= 0
+          ? levels[displayedIndex]?.name
+          : effortLabel;
       const displayedLevel = levels[displayedIndex];
       const maxIndex = levels.length - 1;
       const fillPct = maxIndex <= 0 ? 100 : Number(((displayedIndex / maxIndex) * 100).toFixed(4));
@@ -596,12 +631,14 @@ window.__ModuleLoader__.load({
       // never 100%, so no color bleeds past the knob.
       const fillWidth = fillPct <= 0 ? '0px' : travel;
 
-      return h('div', {
-        className: 'dsh-esl-root',
-        'data-dsh-plugin': 'dsh-effort-slider',
-       ref: rootRef,
-       onBlur: onRootBlur,
-      },
+      return h(
+        'div',
+        {
+          className: 'dsh-esl-root',
+          'data-dsh-plugin': 'dsh-effort-slider',
+          ref: rootRef,
+          onBlur: onRootBlur,
+        },
         h('style', null, STYLES),
         // The trigger deliberately stays enabled while the directory is busy:
         // the Host cycles status selecting → ready → loading → ready within a
@@ -611,87 +648,114 @@ window.__ModuleLoader__.load({
         // keeps its trigger enabled the same way. aria-busy still announces
         // the state; the slider itself stays disabled while busy, so no
         // conflicting write can start.
-        h('button', {
-          ref: triggerRef,
-          type: 'button',
-          className: 'dsh-esl-trigger',
-          'aria-label': `${t('trigger.aria')}: ${effortLabel ?? '—'}`,
-          'aria-haspopup': 'dialog',
-          'aria-expanded': open,
-          'aria-controls': open ? `${id}-panel` : undefined,
-          'aria-busy': busy,
-          title: `${t('trigger.aria')}: ${effortLabel ?? '—'}`,
-          onClick: () => setOpen((value) => !value),
-        },
+        h(
+          'button',
+          {
+            ref: triggerRef,
+            type: 'button',
+            className: 'dsh-esl-trigger',
+            'aria-label': `${t('trigger.aria')}: ${effortLabel ?? '—'}`,
+            'aria-haspopup': 'dialog',
+            'aria-expanded': open,
+            'aria-controls': open ? `${id}-panel` : undefined,
+            'aria-busy': busy,
+            title: `${t('trigger.aria')}: ${effortLabel ?? '—'}`,
+            onClick: () => setOpen((value) => !value),
+          },
           h('span', { className: 'dsh-esl-label' }, effortLabel ?? '—'),
           h(Chevron, { open }),
         ),
         open
-          ? h('div', {
-            id: `${id}-panel`,
-            className: 'dsh-esl-menu',
-            role: 'dialog',
-            'aria-label': t('panel.title'),
-            'aria-busy': busy,
-            style: { position: 'absolute', bottom: 'calc(100% + 8px)', right: '0' },
-          },
-            h('div', { className: 'dsh-esl-sliderWrap' },
-              h('div', { className: 'dsh-esl-sliderHead' },
-                h('span', { id: `${id}-slider-label` }, t('panel.title')),
-                h('strong', null, displayedName ?? '—'),
-              ),
-              h('div', { className: 'dsh-esl-sliderRail' },
-                h('div', { className: 'dsh-esl-sliderGroove', 'aria-hidden': true },
-                  h('div', { className: 'dsh-esl-sliderTrack' }),
-                  h('div', {
-                    className: atMax ? 'dsh-esl-sliderFill dsh-esl-sliderFillMax' : 'dsh-esl-sliderFill',
-                    style: { width: fillWidth },
-                  }, h('div', { className: 'dsh-esl-sliderBloom' })),
+          ? h(
+              'div',
+              {
+                id: `${id}-panel`,
+                className: 'dsh-esl-menu',
+                role: 'dialog',
+                'aria-label': t('panel.title'),
+                'aria-busy': busy,
+                style: { position: 'absolute', bottom: 'calc(100% + 8px)', right: '0' },
+              },
+              h(
+                'div',
+                { className: 'dsh-esl-sliderWrap' },
+                h(
+                  'div',
+                  { className: 'dsh-esl-sliderHead' },
+                  h('span', { id: `${id}-slider-label` }, t('panel.title')),
+                  h('strong', null, displayedName ?? '—'),
                 ),
-                h('div', {
-                  className: 'dsh-esl-sliderKnob',
-                  'aria-hidden': true,
-                  style: { left: knobLeft },
-                }, h('div', { className: 'dsh-esl-sliderKnobFace' })),
-                h('div', { className: 'dsh-esl-sliderTicks', 'aria-hidden': true },
-                  levels.map((level, index) => h('span', {
-                    key: level.id ?? `default-${index}`,
-                    className: 'dsh-esl-sliderTick',
-                  })),
+                h(
+                  'div',
+                  { className: 'dsh-esl-sliderRail' },
+                  h(
+                    'div',
+                    { className: 'dsh-esl-sliderGroove', 'aria-hidden': true },
+                    h('div', { className: 'dsh-esl-sliderTrack' }),
+                    h(
+                      'div',
+                      {
+                        className: atMax
+                          ? 'dsh-esl-sliderFill dsh-esl-sliderFillMax'
+                          : 'dsh-esl-sliderFill',
+                        style: { width: fillWidth },
+                      },
+                      h('div', { className: 'dsh-esl-sliderBloom' }),
+                    ),
+                  ),
+                  h(
+                    'div',
+                    {
+                      className: 'dsh-esl-sliderKnob',
+                      'aria-hidden': true,
+                      style: { left: knobLeft },
+                    },
+                    h('div', { className: 'dsh-esl-sliderKnobFace' }),
+                  ),
+                  h(
+                    'div',
+                    { className: 'dsh-esl-sliderTicks', 'aria-hidden': true },
+                    levels.map((level, index) =>
+                      h('span', {
+                        key: level.id ?? `default-${index}`,
+                        className: 'dsh-esl-sliderTick',
+                      }),
+                    ),
+                  ),
+                  h('input', {
+                    className: 'dsh-esl-slider',
+                    type: 'range',
+                    min: 0,
+                    max: Math.max(maxIndex, 0),
+                    step: 1,
+                    value: displayedIndex,
+                    disabled: busy,
+                    onInput: updateDraft,
+                    onChange: updateDraft,
+                    onMouseUp: commitEffort,
+                    onTouchEnd: commitEffort,
+                    onKeyDown: suppressRangeKeys,
+                    'aria-labelledby': `${id}-slider-label`,
+                    'aria-valuetext': displayedName,
+                  }),
                 ),
-                h('input', {
-                  className: 'dsh-esl-slider',
-                  type: 'range',
-                  min: 0,
-                  max: Math.max(maxIndex, 0),
-                  step: 1,
-                  value: displayedIndex,
-                  disabled: busy,
-                  onInput: updateDraft,
-                  onChange: updateDraft,
-                 onMouseUp: commitEffort,
-                 onTouchEnd: commitEffort,
-                  onKeyDown: suppressRangeKeys,
-                 'aria-labelledby': `${id}-slider-label`,
-                  'aria-valuetext': displayedName,
-                }),
+                displayedLevel?.description
+                  ? h('p', { className: 'dsh-esl-sliderDesc' }, displayedLevel.description)
+                  : null,
+                sliderError === null
+                  ? null
+                  : h('div', { className: 'dsh-esl-sliderError', role: 'status' }, sliderError),
               ),
-              displayedLevel?.description
-                ? h('p', { className: 'dsh-esl-sliderDesc' }, displayedLevel.description)
-                : null,
-              sliderError === null
-                ? null
-                : h('div', { className: 'dsh-esl-sliderError', role: 'status' }, sliderError),
-            ),
-          )
+            )
           : null,
       );
     }
 
     // A write counts as accepted unless it rejects, resolves false or
     // resolves { ok: false }.
-    const accepted = (outcome) => outcome !== false
-      && !(outcome !== null && typeof outcome === 'object' && outcome.ok === false);
+    const accepted = (outcome) =>
+      outcome !== false &&
+      !(outcome !== null && typeof outcome === 'object' && outcome.ok === false);
 
     // Mirrors dsh-plan-button's registration shape: every service the plugin
     // reads is declared unconditionally on the module face, and each slot
@@ -702,26 +766,36 @@ window.__ModuleLoader__.load({
       apply(ctx) {
         installNativeEffortHider();
         ctx.effect(() => ctx.locale.register(NS, { zh, en }), 'effort-slider: dictionaries');
-        ctx.effect(() => ctx.slots.inject('conversation.input.right', () => ctx.slots.register({
-          name: 'conversation.input.right',
-          id: 'effort-slider',
-          locale: NS,
-          inject: (sessionId) => {
-            const directory = ctx.modelDirectories.directoryFor(sessionId);
-            const available = ctx.sessions.subagentAddress(sessionId) === void 0;
-            return {
-              available,
-              directory: directory.store,
-              load: () => {
-                if (available) return directory.load().catch(() => {});
-                return Promise.resolve();
-              },
-              select: (selection) => available
-                ? directory.select(selection).then(accepted, () => false)
-                : Promise.resolve(false),
-            };
-          },
-        }, EffortSliderSeat)), 'effort-slider: effort seat');
+        ctx.effect(
+          () =>
+            ctx.slots.inject('conversation.input.right', () =>
+              ctx.slots.register(
+                {
+                  name: 'conversation.input.right',
+                  id: 'effort-slider',
+                  locale: NS,
+                  inject: (sessionId) => {
+                    const directory = ctx.modelDirectories.directoryFor(sessionId);
+                    const available = ctx.sessions.subagentAddress(sessionId) === void 0;
+                    return {
+                      available,
+                      directory: directory.store,
+                      load: () => {
+                        if (available) return directory.load().catch(() => {});
+                        return Promise.resolve();
+                      },
+                      select: (selection) =>
+                        available
+                          ? directory.select(selection).then(accepted, () => false)
+                          : Promise.resolve(false),
+                    };
+                  },
+                },
+                EffortSliderSeat,
+              ),
+            ),
+          'effort-slider: effort seat',
+        );
       },
     };
   },

@@ -11,9 +11,21 @@
     "./locale/*.json": "./locale/*.json",
     "./icon": "./icon.svg"
   },
-  "files": ["index.js", "client.js", "cordis.patch.yml", "locale/*.json", "icon.svg", "LICENSE", "README.md", "README.en.md", "screenshot.png"],
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "LICENSE",
+    "README.md",
+    "README.en.md",
+    "screenshot.png"
+  ],
   "dsh": {
-    "bundle": { "patch": "./cordis.patch.yml" },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
     "client": {
       "platform": "web",
       "immediately": true,
@@ -24,7 +36,9 @@
       ]
     }
   },
-  "engines": { "dsh": "^0.3.0-rc.5" },
+  "engines": {
+    "dsh": "^0.3.0-rc.5"
+  },
   "scripts": {
     "check": "node --check index.js && node --check client.js"
   }

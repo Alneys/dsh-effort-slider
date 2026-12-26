@@ -11,7 +11,9 @@ const globalWindow = {
   __ModuleLoader__: {
     mode: 'queue',
     pendingQueue: [],
-    load(reg) { globalWindow.__ModuleLoader__.pendingQueue.push(reg); },
+    load(reg) {
+      globalWindow.__ModuleLoader__.pendingQueue.push(reg);
+    },
   },
 };
 
@@ -38,7 +40,12 @@ if (registration === undefined) {
   // Evaluate in a function scope that sees the stubbed window/require.
   const runner = new Function('window', 'require', 'module', 'exports', src);
   const mod = { exports: {} };
-  runner(globalWindow, (spec) => (spec === 'react' ? reactModule : require(spec)), mod, mod.exports);
+  runner(
+    globalWindow,
+    (spec) => (spec === 'react' ? reactModule : require(spec)),
+    mod,
+    mod.exports,
+  );
 }
 const reg = globalWindow.__ModuleLoader__.pendingQueue.find((r) => r.id === 'dsh-effort-slider');
 if (reg === undefined) throw new Error('client module did not register its factory');
@@ -64,22 +71,43 @@ function makeScope() {
         return { name: options.name };
       },
     },
-    locale: { register: (ns, dicts) => { calls.push(`locale.register:${ns}:${Object.keys(dicts).join(',')}`); return () => {}; } },
-    modelDirectories: { directoryFor: (sessionId) => ({ store: { subscribe: () => () => {}, getSnapshot: () => ({ current: null, groups: [], status: 'idle' }) }, load: () => Promise.resolve(), select: () => Promise.resolve(true) }) },
+    locale: {
+      register: (ns, dicts) => {
+        calls.push(`locale.register:${ns}:${Object.keys(dicts).join(',')}`);
+        return () => {};
+      },
+    },
+    modelDirectories: {
+      directoryFor: (sessionId) => ({
+        store: {
+          subscribe: () => () => {},
+          getSnapshot: () => ({ current: null, groups: [], status: 'idle' }),
+        },
+        load: () => Promise.resolve(),
+        select: () => Promise.resolve(true),
+      }),
+    },
     sessions: { subagentAddress: () => undefined },
     get(name) {
       if (name === 'remote') return { $on: () => {} };
       if (name === 'remote.session') return {};
       return services[name];
     },
-    inject: (deps, cb) => { calls.push(`scope.inject:${deps.join(',')}`); return cb(services); },
+    inject: (deps, cb) => {
+      calls.push(`scope.inject:${deps.join(',')}`);
+      return cb(services);
+    },
   };
   return services;
 }
 
 const services = makeScope();
 const ctx = {
-  effect: (fn, label) => { const cleanup = fn(); calls.push(`effect:${label}`); return cleanup; },
+  effect: (fn, label) => {
+    const cleanup = fn();
+    calls.push(`effect:${label}`);
+    return cleanup;
+  },
 };
 ctx.slots = services.slots;
 ctx.locale = services.locale;
@@ -90,6 +118,10 @@ face.apply(ctx);
 
 console.log('CALLS:');
 for (const c of calls) console.log('  ' + c);
-const ok = calls.some((c) => c === 'slots.inject:conversation.input.right') && calls.some((c) => c === 'slots.register:conversation.input.right:effort-slider');
-console.log(ok ? 'SIMULATION OK: registration path executes' : 'SIMULATION FAILED: no registration');
+const ok =
+  calls.some((c) => c === 'slots.inject:conversation.input.right') &&
+  calls.some((c) => c === 'slots.register:conversation.input.right:effort-slider');
+console.log(
+  ok ? 'SIMULATION OK: registration path executes' : 'SIMULATION FAILED: no registration',
+);
 process.exit(ok ? 0 : 1);
