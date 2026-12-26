@@ -9,12 +9,11 @@
 
 独立的推理等级滑块选择器：在对话输入框工具行中，模型选择器右侧
 添加一个触发器与滑块面板，不替换原生模型选择器；
-拖动调整后提交当前模型的 `reasoningEffort`，界面参考 dsh-effort-switcher 的滑块。
+拖动调整后提交当前模型的 `reasoningEffort`。
 
 A standalone reasoning-effort slider picker: adds its own trigger and slider
 panel to the right of the built-in model selector in the composer tool row,
 without replacing it; dragging submits the current model's `reasoningEffort`.
-The slider UI mirrors dsh-effort-switcher.
 
 ## 安装
 
@@ -40,7 +39,7 @@ dsh plugin add github:Alneys/dsh-effort-slider
 - 触发器文字样式与原生推理等级文字一致：13px/20px、字重 400、
   caption 色调（`--dsw-alias-label-caption`）。
 
-界面参考 dsh-effort-switcher 的滑块：轨道、填充、旋钮、刻度点、拖拽 fluid
+滑块界面：轨道、填充、旋钮、刻度点、拖拽 fluid
 更新与释放提交、被拒绝写入时的错误提示与回弹。滑块只控制推理等级，模型切换
 仍由原生选择器负责。
 

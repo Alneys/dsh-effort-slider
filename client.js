@@ -2,7 +2,7 @@
  * Client half of the effort-slider decoration: a standalone reasoning-effort
  * picker placed beside the native model selector in the composer tool row.
  *
- * Unlike dsh-effort-switcher, this decoration does NOT replace the built-in
+ * This decoration does NOT replace the built-in
  * model seat (conversation.input.model keeps its native selector). It
  * registers its own compact trigger in conversation.input.right — the list
  * slot of the composer tool row — and, because the slot anchors render with
@@ -10,9 +10,9 @@
  * on this root moves the trigger to the right of the model seat while the
  * native selector stays exactly where it was.
  *
- * The slider panel mirrors dsh-effort-switcher's slider (rail, fill, knob,
+ * The slider panel (rail, fill, knob,
  * ticks, fluid drag with commit on release, pinned thumb until the
- * host projection settles) but only controls reasoning effort; model
+ * host projection settles) only controls reasoning effort; model
  * selection remains the native control's job. Writes go through the same
  * modelDirectories directory select() path the host seat uses.
  *

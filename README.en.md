@@ -10,7 +10,6 @@
 A standalone reasoning-effort slider picker: adds its own trigger and slider
 panel to the right of the built-in model selector in the composer tool row,
 without replacing it; dragging submits the current model's `reasoningEffort`.
-The slider UI mirrors dsh-effort-switcher.
 
 ## Installation
 
@@ -40,7 +39,7 @@ The trigger and slider panel are registered in the `conversation.input.right` li
 - The trigger text style matches the native effort caption: 13px/20px, weight
   400, caption tone (`--dsw-alias-label-caption`).
 
-The slider UI mirrors dsh-effort-switcher: rail, fill, knob, tick dots, fluid
+The slider UI: rail, fill, knob, tick dots, fluid
 drag with commit on release, error notice and snap-back on refused writes. The
 slider controls thinking effort only; model switching stays with the native
 selector.
