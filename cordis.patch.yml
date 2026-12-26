@@ -1,0 +1,5 @@
+# dsh-effort-slider bundle patch: inserts the Host row that lets the DSH
+# loader discover this client-only package.
+- insert:
+    - id: dsh-effort-slider
+      name: 'dsh-effort-slider'

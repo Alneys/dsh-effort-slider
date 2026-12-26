@@ -1,0 +1,31 @@
+{
+  "name": "dsh-effort-slider",
+  "version": "1.0.0",
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE",
+  "description": "Adjust reasoning effort on the fly: a standalone slider beside the model selector submits the current model's reasoning effort; it hides when a model offers fewer than two effort levels.",
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": ["index.js", "client.js", "cordis.patch.yml", "locale/*.json", "icon.svg", "LICENSE", "README.md", "README.en.md", "screenshot.png"],
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-model-selection"
+      ]
+    }
+  },
+  "engines": { "dsh": "^0.3.0-rc.5" },
+  "scripts": {
+    "check": "node --check index.js && node --check client.js"
+  }
+}

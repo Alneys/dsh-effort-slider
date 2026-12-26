@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Effort slider selector (dsh-effort-slider)",
+    "description": "Adjust reasoning effort on the fly: a standalone slider beside the model selector submits the current model's reasoning effort when dragged, leaving the built-in selector untouched; it hides automatically when a model offers fewer than two effort levels."
+  }
+}
